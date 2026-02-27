@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleaning Checklist — Suerte / Este / Toti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF7F2;
+    --charcoal: #1C1917;
+    --espresso: #2D1B0E;
+    --rust: #B84A2A;
+    --gold: #C8962A;
+    --sage: #6B7C5C;
+    --tile: #4A6B7C;
+    --muted: #8C8278;
+    --border: rgba(28,25,23,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--espresso);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 24px,
+      rgba(255,255,255,0.02) 24px,
+      rgba(255,255,255,0.02) 25px
+    );
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 20px;
+  }
+  .brand-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--warm-white);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .brand-text p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+  .header-meta {
+    text-align: right;
+  }
+  .header-meta .date-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .date-input {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--warm-white);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* ─── LOCATION TABS ─── */
+  .tabs-bar {
+    background: var(--charcoal);
+    padding: 0 40px;
+  }
+  .tabs-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+  }
+  .tab {
+    padding: 14px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--cream); }
+  .tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-strip {
+    background: var(--charcoal);
+    padding: 0 40px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .progress-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sage), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .progress-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* ─── FREQUENCY FILTERS ─── */
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .filter-btn {
+    padding: 6px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--charcoal);
+    color: var(--cream);
+    border-color: var(--charcoal);
+  }
+  .filter-btn.f-daily.active    { background: var(--sage); border-color: var(--sage); }
+  .filter-btn.f-biweekly.active { background: var(--tile); border-color: var(--tile); }
+  .filter-btn.f-monthly.active  { background: var(--rust); border-color: var(--rust); }
+  .filter-btn.f-quarterly.active{ background: var(--gold); border-color: var(--gold); color: var(--espresso); }
+  .filter-btn.f-6month.active   { background: var(--espresso); border-color: var(--espresso); }
+  .filter-btn.f-landscape.active{ background: #5B7A42; border-color: #5B7A42; }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-bottom: 8px;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: opacity 0.25s;
+  }
+  .section.hidden { display: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .section-header:hover { background: #F0EBE2; }
+
+  .freq-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 100px;
+    flex-shrink: 0;
+  }
+  .pill-daily    { background: rgba(107,124,92,0.15); color: var(--sage); }
+  .pill-biweekly { background: rgba(74,107,124,0.15); color: var(--tile); }
+  .pill-monthly  { background: rgba(184,74,42,0.15);  color: var(--rust); }
+  .pill-quarterly{ background: rgba(200,150,42,0.15); color: var(--gold); }
+  .pill-6month   { background: rgba(45,27,14,0.12);   color: var(--espresso); }
+  .pill-landscape{ background: rgba(91,122,66,0.15);  color: #5B7A42; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--charcoal);
+    flex: 1;
+  }
+  .section-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .section-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .section.collapsed .section-chevron { transform: rotate(-90deg); }
+  .section.collapsed .section-body { display: none; }
+
+  /* ─── ITEMS ─── */
+  .section-body { background: var(--warm-white); }
+
+  .room-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 20px 4px;
+    background: rgba(28,25,23,0.03);
+    border-top: 1px solid var(--border);
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 11px 20px;
+    border-top: 1px solid rgba(28,25,23,0.05);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .item:hover { background: rgba(28,25,23,0.03); }
+  .item.checked { opacity: 0.45; }
+  .item.checked .item-en { text-decoration: line-through; }
+
+  .checkbox {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: white;
+  }
+  .item.checked .checkbox {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+  .checkmark {
+    opacity: 0;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    transition: opacity 0.15s;
+  }
+  .item.checked .checkmark { opacity: 1; }
+
+  .item-text { flex: 1; }
+  .item-en {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.4;
+  }
+  .item-es {
+    font-size: 11.5px;
+    font-weight: 300;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  /* ─── RESET BUTTON ─── */
+  .reset-btn {
+    display: block;
+    margin: 32px auto 0;
+    padding: 10px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover {
+    background: var(--charcoal);
+    color: var(--cream);
+    border-color: var(--charcoal);
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    .tabs-bar, .filters, .reset-btn, .progress-strip { display: none; }
+    .section.hidden { display: block !important; }
+    .section.collapsed .section-body { display: block !important; }
+  }
+
+  @media (max-width: 600px) {
+    header, .tabs-bar, .progress-strip { padding-left: 20px; padding-right: 20px; }
+    main { padding: 24px 20px 60px; }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .header-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div class="brand-text">
+        <h1>Cleaning Checklist</h1>
+        <p>Lista de Limpieza &nbsp;·&nbsp; Suerte / Este / Toti</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="date-label">Date — Fecha</div>
+      <input type="date" class="date-input" id="dateInput">
+    </div>
+  </div>
+</header>
+
+<div class="tabs-bar">
+  <div class="tabs-inner">
+    <div class="tab active" data-loc="suerte">Suerte</div>
+    <div class="tab" data-loc="este">Este</div>
+    <div class="tab" data-loc="toti">Toti</div>
+  </div>
+</div>
+
+<div class="progress-strip">
+  <div class="progress-inner">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-pct" id="progressPct">0%</span>
+  </div>
+</div>
+
+<main>
+  <div class="filters">
+    <button class="filter-btn active" data-freq="all">All</button>
+    <button class="filter-btn f-daily" data-freq="daily">Daily</button>
+    <button class="filter-btn f-biweekly" data-freq="biweekly">Bi-Weekly</button>
+    <button class="filter-btn f-monthly" data-freq="monthly">Monthly</button>
+    <button class="filter-btn f-quarterly" data-freq="quarterly">Quarterly</button>
+    <button class="filter-btn f-6month" data-freq="6month">6 Month</button>
+    <button class="filter-btn f-landscape" data-freq="landscape">Landscaping</button>
+  </div>
+
+  <div id="checklist"></div>
+  <button class="reset-btn" id="resetBtn">↺ Reset All — Reiniciar</button>
+</main>
+
+<script>
+const data = {
+  suerte: [
+    {
+      freq: 'daily',
+      freqLabel: 'Daily',
+      rooms: [
+        {
+          name: 'Dining Room — Comedor',
+          items: [
+            ['Sweep Floors.','Barrer el piso.'],
+            ['Mop the Floor.','Trapear el piso.'],
+            ['Inspect windows and ledges.','Inspeccionar ventanas y repisas.'],
+            ['Wipe Table Tops.','Limpiar las mesas.'],
+            ['Wipe all Ledges.','Limpiar todas las repisas.'],
+            ['Mop the Bar Area.','Trapear la área de la Barra.'],
+          ]
+        },
+        {
+          name: 'Bathrooms — Baños',
+          items: [
+            ['Clean Toilet.','Limpiar Inodoro.'],
+            ['Clean and Polish all metal surfaces.','Limpiar y pulir todas las superficies metálicas.'],
+            ['Sweep Floors.','Barrer el piso.'],
+            ['Clean glass and Mirror.','Limpiar cristales y espejos.'],
+            ['Clean Sink Counters and Basin.','Limpiar mostradores y lavabos.'],
+            ['Wipe Down Tile Behind Toilets.','Limpiar los azulejos detrás de los inodoros.'],
+            ['Wipe Down Bathroom Entrance and Handles.','Limpiar la entrada y las manijas del baño.'],
+            ['Mop the Floor.','Trapear el piso.'],
+            ['Sanitize baby changing tables (pads and table).','Sanitizar cambiadores de bebé (almohadillas y mesa).'],
+          ]
+        },
+        {
+          name: 'Outdoor — Exterior',
+          items: [
+            ['Pickup any trash on main walk-ways, back door, parking lot, sidewalk.','Recoger basura en los pasillos principales, puerta trasera, estacionamiento y acera.'],
+            ['A complete blow on the outdoor sidewalks and dining areas.','Soplar las aceras exteriores y áreas de comedor.'],
+          ]
+        },
+        {
+          name: 'Kitchen — Cocina',
+          items: [
+            ['Clean and polish the 3 grills.','Limpiar y pulir las 3 parrillas.'],
+            ['Clean and polish behind Grill.','Limpiar y pulir atrás de la parrilla.'],
+            ['Mop the floor.','Trapear el piso.'],
+            ['Wipe Hold vent from grease.','Limpiar la rejilla de ventilación de la grasa.'],
+            ['Clean and Polish all metal surfaces.','Limpiar y pulir todas las superficies metálicas.'],
+            ['Clean Drain Baskets.','Limpiar cestas de drenaje.'],
+            ['Wipe Wood Panels.','Limpiar paneles de madera.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'biweekly',
+      freqLabel: 'Bi-Weekly',
+      rooms: [
+        {
+          name: 'Dining Room — Comedor',
+          items: [
+            ['Wipe down wood paneling in lounge and wait area.','Limpiar los paneles de madera del salón y área de espera.'],
+            ['Wipe down wood paneling at bar.','Limpiar los paneles de madera del bar.'],
+            ['Wipe down wood paneling at chefs counter.','Limpiar los paneles de madera enfrente de la cocina.'],
+            ["Wipe down foot rails at bar and chef's counter.",'Limpiar los rieles para los pies en el bar y enfrente de la cocina.'],
+            ['Dust hanging textiles frames.','Limpiar el polvo de las maderas de los textiles.'],
+            ['Clean windows along patio, side of restaurant and front door.','Limpiar las ventanas del patio, costado del restaurante y puerta principal.'],
+          ]
+        },
+        {
+          name: 'Bathrooms — Baños',
+          items: [
+            ['Wipe all tile walls including mop marks.','Limpiar todas las paredes de azulejos, incluidas las marcas de trapeador.'],
+            ['Dust mirror frames (including tops).','Quitar el polvo de marcos de espejos (incluidas las tapas).'],
+          ]
+        },
+        {
+          name: 'Outdoor — Exterior',
+          items: [
+            ['Sweep Deck.','Barrer la cubierta.'],
+            ['Spray down deck with hose attachment and scrub.','Rociar la cubierta con la manguera y fregar.'],
+            ['Spray down Table Tops (patio and deck) — they should be streak and dust free.','Rociar las superficies de las mesas (patio y cubierta) — deben estar libres de rayas y polvo.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'monthly',
+      freqLabel: 'Monthly',
+      rooms: [
+        {
+          name: 'Dining Room — Comedor',
+          items: [
+            ['Kickplates / Pushplates / All Guest Doors.','Placas de rodadura / placas de empuje / todas las puertas.'],
+            ['Vents (including behind the bar and outside the riser room).','Ventilaciones (incluyendo detrás de la barra y fuera de la sala).'],
+            ['Dust lights and pendants.','Quitar polvo de luces y colgantes.'],
+            ['Clean mop marks from all walls in dining room / hallways.','Limpiar las marcas de trapeador de todas las paredes del comedor / pasillos.'],
+            ['Get rid of cob webs in corners of dining room — including light fixtures and ceiling beams.','Deshacerse de las telarañas en los rincones del comedor — incluyendo lámparas y vigas del techo.'],
+            ['Wipe down baseboards along all walls and hallways.','Limpiar los zócalos de todas las paredes y pasillos.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'quarterly',
+      freqLabel: 'Quarterly',
+      rooms: [
+        {
+          name: 'All Areas — Todas las Áreas',
+          items: [
+            ['Power wash dumpster floor.','Lavar a presión el piso del contenedor de basura.'],
+            ['Clean bulkheads and mirrors.','Limpiar mamparas y espejos.'],
+            ['Clean Smoker Chimney and Rails.','Limpiar chimenea del ahumador y barandillas.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: '6month',
+      freqLabel: '6 Month',
+      rooms: [
+        {
+          name: 'All Areas — Todas las Áreas',
+          items: [
+            ['Sand down and reapply Rubio to wood panels.','Lijar y reaplicar Rubio a los paneles de madera.'],
+            ['Steam clean curtains and banquets.','Limpiar con vapor las cortinas y banquetas.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'landscape',
+      freqLabel: 'Landscaping',
+      rooms: [
+        {
+          name: 'Grounds — Jardín (Weekly)',
+          items: [
+            ['Blow leaves and debris.','Soplar hojas y basura.'],
+            ['Clean and organize the garbage area.','Limpiar área de Basurero y Organizar.'],
+            ['Inspect for leaks and the well-being of the plants.','Inspeccionar por fugas y el bienestar de las plantas.'],
+            ['Organize Shed.','Organizar la bodega Azul.'],
+            ['Clean all Windows Bi-Weekly.','Cada dos Semanas Limpiar todas las ventanas.'],
+          ]
+        }
+      ]
+    }
+  ],
+  este: [
+    {
+      freq: 'daily', freqLabel: 'Daily',
+      rooms: [
+        {
+          name: 'Dining Room — Comedor',
+          items: [
+            ['Sweep Floors.','Barrer el piso.'],
+            ['Mop the Floor.','Trapear el piso.'],
+            ['Inspect windows and ledges.','Inspeccionar ventanas y repisas.'],
+            ['Wipe Table Tops.','Limpiar las mesas.'],
+            ['Wipe all Ledges.','Limpiar todas las repisas.'],
+            ['Mop the Bar Area.','Trapear la área de la Barra.'],
+          ]
+        },
+        {
+          name: 'Bathrooms — Baños',
+          items: [
+            ['Clean Toilet.','Limpiar Inodoro.'],
+            ['Clean and Polish all metal surfaces.','Limpiar y pulir todas las superficies metálicas.'],
+            ['Sweep Floors.','Barrer el piso.'],
+            ['Clean glass and Mirror.','Limpiar cristales y espejos.'],
+            ['Clean Sink Counters and Basin.','Limpiar mostradores y lavabos.'],
+            ['Wipe Down Tile Behind Toilets.','Limpiar los azulejos detrás de los inodoros.'],
+            ['Wipe Down Bathroom Entrance and Handles.','Limpiar la entrada y las manijas del baño.'],
+            ['Mop the Floor.','Trapear el piso.'],
+            ['Sanitize baby changing tables (pads and table).','Sanitizar cambiadores de bebé (almohadillas y mesa).'],
+          ]
+        },
+        {
+          name: 'Outdoor — Exterior',
+          items: [
+            ['A complete blow on the outdoor dining areas.','Soplar las aceras exteriores y áreas de comedor.'],
+          ]
+        },
+        {
+          name: 'Kitchen — Cocina',
+          items: [
+            ['Clean and polish the 2 grills.','Limpiar y pulir las 2 parrillas.'],
+            ['Clean and polish behind Grill.','Limpiar y pulir atrás de la parrilla.'],
+            ['Mop the floor.','Trapear el piso.'],
+            ['Wipe Hold vent from grease.','Limpiar la rejilla de ventilación de la grasa.'],
+            ['Clean and Polish all metal surfaces.','Limpiar y pulir todas las superficies metálicas.'],
+            ['Clean Drain Baskets.','Limpiar cestas de drenaje.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'biweekly', freqLabel: 'Bi-Weekly',
+      rooms: [
+        {
+          name: 'Dining Room — Comedor',
+          items: [
+            ['Wipe down wood paneling in lounge and wait area.','Limpiar los paneles de madera del salón y área de espera.'],
+            ['Wipe down wood paneling at bar.','Limpiar los paneles de madera del bar.'],
+            ['Wipe down wood paneling at chefs counter.','Limpiar los paneles de madera enfrente de la cocina.'],
+            ["Wipe down foot rails at bar and chef's counter.",'Limpiar los rieles para los pies en el bar y enfrente de la cocina.'],
+            ['Dust hanging textiles frames.','Limpiar el polvo de las maderas de los textiles.'],
+            ['Clean windows along patio, side of restaurant and front door.','Limpiar las ventanas del patio, costado del restaurante y puerta principal.'],
+          ]
+        },
+        {
+          name: 'Bathrooms — Baños',
+          items: [
+            ['Wipe all tile walls including mop marks.','Limpiar todas las paredes de azulejos, incluidas las marcas de trapeador.'],
+            ['Dust mirror frames (including tops).','Quitar el polvo de marcos de espejos (incluidas las tapas).'],
+          ]
+        },
+        {
+          name: 'Outdoor — Exterior',
+          items: [
+            ['Sweep Deck.','Barrer la cubierta.'],
+            ['Spray down deck with hose attachment and scrub.','Rociar la cubierta con la manguera y fregar.'],
+            ['Spray down Table Tops (patio and deck) — streak and dust free.','Rociar las superficies de las mesas — deben estar libres de rayas y polvo.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'monthly', freqLabel: 'Monthly',
+      rooms: [
+        {
+          name: 'Dining Room — Comedor',
+          items: [
+            ['Kickplates / Pushplates / All Guest Doors.','Placas de rodadura / placas de empuje / todas las puertas.'],
+            ['Vents (including behind the bar and outside the riser room).','Ventilaciones (incluyendo detrás de la barra y fuera de la sala).'],
+            ['Dust lights and pendants.','Quitar polvo de luces y colgantes.'],
+            ['Clean mop marks from all walls in dining room / hallways.','Limpiar las marcas de trapeador de todas las paredes del comedor / pasillos.'],
+            ['Get rid of cob webs — including light fixtures and ceiling beams.','Deshacerse de las telarañas — incluyendo lámparas y vigas del techo.'],
+            ['Wipe down baseboards along all walls and hallways.','Limpiar los zócalos de todas las paredes y pasillos.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'quarterly', freqLabel: 'Quarterly',
+      rooms: [
+        {
+          name: 'All Areas — Todas las Áreas',
+          items: [
+            ['Power wash dumpster floor.','Lavar a presión el piso del contenedor de basura.'],
+            ['Clean bulkheads and mirrors.','Limpiar mamparas y espejos.'],
+            ['Clean Smoker Chimney and Rails.','Limpiar chimenea del ahumador y barandillas.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: '6month', freqLabel: '6 Month',
+      rooms: [
+        {
+          name: 'All Areas — Todas las Áreas',
+          items: [
+            ['Sand down and reapply Rubio to wood panels.','Lijar y reaplicar Rubio a los paneles de madera.'],
+            ['Steam clean curtains and banquets.','Limpiar con vapor las cortinas y banquetas.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'landscape', freqLabel: 'Landscaping',
+      rooms: [
+        {
+          name: 'Grounds — Jardín (Weekly)',
+          items: [
+            ['Blow leaves and debris.','Soplar hojas y basura.'],
+            ['Clean and organize the garbage area.','Limpiar área de Basurero y Organizar.'],
+            ['Inspect for leaks and the well-being of the plants.','Inspeccionar por fugas y el bienestar de las plantas.'],
+            ['Organize Shed.','Organizar la bodega Azul.'],
+            ['Clean all Windows.','Limpiar todas las ventanas.'],
+          ]
+        }
+      ]
+    }
+  ],
+  toti: [
+    {
+      freq: 'daily', freqLabel: 'Daily',
+      rooms: [
+        {
+          name: 'Dining Room — Comedor',
+          items: [
+            ['Sweep Floors.','Barrer el piso.'],
+            ['Mop the Floor.','Trapear el piso.'],
+            ['Inspect windows and ledges.','Inspeccionar ventanas y repisas.'],
+            ['Wipe Table Tops.','Limpiar las mesas.'],
+            ['Wipe all Ledges.','Limpiar todas las repisas.'],
+            ['Clean both drains.','Limpiar las canastas en piso.'],
+          ]
+        },
+        {
+          name: 'Bathrooms — Baños',
+          items: [
+            ['Clean Toilet.','Limpiar Inodoro.'],
+            ['Clean and Polish all metal surfaces.','Limpiar y pulir todas las superficies metálicas.'],
+            ['Sweep Floors.','Barrer el piso.'],
+            ['Clean glass and Mirror.','Limpiar cristales y espejos.'],
+            ['Clean Sink Counters and Basin.','Limpiar mostradores y lavabos.'],
+            ['Wipe Down Tile Behind Toilets.','Limpiar los azulejos detrás de los inodoros.'],
+            ['Wipe Down Bathroom Entrance and Handles.','Limpiar la entrada y las manijas del baño.'],
+            ['Mop the Floor.','Trapear el piso.'],
+            ['Remove dust from the window Sill.','Limpiar la repisa de la ventana.'],
+          ]
+        },
+        {
+          name: 'Outdoor — Exterior',
+          items: [
+            ['Pickup any trash on main walk-ways, back door, parking lot, sidewalk.','Recoger basura en los pasillos principales, puerta trasera, estacionamiento y acera.'],
+            ['A complete blow on the outdoor sidewalks and dining areas.','Soplar las aceras exteriores y áreas de comedor.'],
+          ]
+        },
+        {
+          name: 'Kitchen — Cocina',
+          items: [
+            ['Clean and polish the 2 grills.','Limpiar y pulir las 2 parrillas.'],
+            ['Clean and polish behind Grill.','Limpiar y pulir atrás de la parrilla.'],
+            ['Mop the floor.','Trapear el piso.'],
+            ['Wipe Hold vent from grease.','Limpiar la rejilla de ventilación de la grasa.'],
+            ['Clean and Polish all metal surfaces.','Limpiar y pulir todas las superficies metálicas.'],
+            ['Clean Drain Baskets.','Limpiar cestas de drenaje.'],
+            ['Wipe Wood Panels.','Limpiar paneles de madera.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'biweekly', freqLabel: 'Bi-Weekly',
+      rooms: [
+        {
+          name: 'Dining Room — Comedor',
+          items: [
+            ['Wipe down wood paneling in lounge and wait area.','Limpiar los paneles de madera del salón y área de espera.'],
+            ['Wipe down wood paneling at bar.','Limpiar los paneles de madera del bar.'],
+            ['Wipe down wood paneling at chefs counter.','Limpiar los paneles de madera enfrente de la cocina.'],
+            ["Wipe down foot rails at bar and chef's counter.",'Limpiar los rieles para los pies en el bar y enfrente de la cocina.'],
+            ['Dust hanging textiles frames.','Limpiar el polvo de las maderas de los textiles.'],
+            ['Clean windows along patio, side of restaurant and front door.','Limpiar las ventanas del patio, costado del restaurante y puerta principal.'],
+          ]
+        },
+        {
+          name: 'Bathrooms — Baños',
+          items: [
+            ['Wipe all tile walls including mop marks.','Limpiar todas las paredes de azulejos, incluidas las marcas de trapeador.'],
+            ['Dust mirror frames (including tops).','Quitar el polvo de marcos de espejos (incluidas las tapas).'],
+          ]
+        },
+        {
+          name: 'Outdoor — Exterior',
+          items: [
+            ['Sweep Deck.','Barrer la cubierta.'],
+            ['Spray down deck with hose attachment and scrub.','Rociar la cubierta con la manguera y fregar.'],
+            ['Spray down Table Tops (patio and deck) — streak and dust free.','Rociar las superficies de las mesas — deben estar libres de rayas y polvo.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'monthly', freqLabel: 'Monthly',
+      rooms: [
+        {
+          name: 'Dining Room — Comedor',
+          items: [
+            ['Kickplates / Pushplates / All Guest Doors.','Placas de rodadura / placas de empuje / todas las puertas.'],
+            ['Vents (including behind the bar and outside the riser room).','Ventilaciones (incluyendo detrás de la barra y fuera de la sala).'],
+            ['Dust lights and pendants.','Quitar polvo de luces y colgantes.'],
+            ['Clean mop marks from all walls in dining room / hallways.','Limpiar las marcas de trapeador de todas las paredes del comedor / pasillos.'],
+            ['Get rid of cob webs — including light fixtures and ceiling beams.','Deshacerse de las telarañas — incluyendo lámparas y vigas del techo.'],
+            ['Wipe down baseboards along all walls and hallways.','Limpiar los zócalos de todas las paredes y pasillos.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: 'quarterly', freqLabel: 'Quarterly',
+      rooms: [
+        {
+          name: 'All Areas — Todas las Áreas',
+          items: [
+            ['Power wash dumpster floor.','Lavar a presión el piso del contenedor de basura.'],
+            ['Clean bulkheads and mirrors.','Limpiar mamparas y espejos.'],
+            ['Clean Smoker Chimney and Rails.','Limpiar chimenea del ahumador y barandillas.'],
+          ]
+        }
+      ]
+    },
+    {
+      freq: '6month', freqLabel: '6 Month',
+      rooms: [
+        {
+          name: 'All Areas — Todas las Áreas',
+          items: [
+            ['Sand down and reapply Rubio to wood panels.','Lijar y reaplicar Rubio a los paneles de madera.'],
+            ['Steam clean curtains and banquets.','Limpiar con vapor las cortinas y banquetas.'],
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const freqPills = {
+  daily: 'pill-daily',
+  biweekly: 'pill-biweekly',
+  monthly: 'pill-monthly',
+  quarterly: 'pill-quarterly',
+  '6month': 'pill-6month',
+  landscape: 'pill-landscape'
+};
+
+let currentLoc = 'suerte';
+let currentFreq = 'all';
+let checked = {};
+
+// Set today's date
+const di = document.getElementById('dateInput');
+di.value = new Date().toISOString().split('T')[0];
+
+function storageKey(loc) { return `checklist_${loc}`; }
+function loadChecked(loc) {
+  try {
+    const d = localStorage.getItem(storageKey(loc));
+    return d ? JSON.parse(d) : {};
+  } catch { return {}; }
+}
+function saveChecked(loc) {
+  try { localStorage.setItem(storageKey(loc), JSON.stringify(checked)); } catch {}
+}
+
+function render() {
+  checked = loadChecked(currentLoc);
+  const container = document.getElementById('checklist');
+  container.innerHTML = '';
+
+  const sections = data[currentLoc];
+  sections.forEach((sec, si) => {
+    const div = document.createElement('div');
+    div.className = 'section';
+    div.dataset.freq = sec.freq;
+    if (currentFreq !== 'all' && sec.freq !== currentFreq) div.classList.add('hidden');
+
+    let allItems = [];
+    sec.rooms.forEach(r => r.items.forEach(it => allItems.push(`${sec.freq}__${r.name}__${it[0]}`)));
+    const checkedCount = allItems.filter(k => checked[k]).length;
+
+    div.innerHTML = `
+      <div class="section-header">
+        <span class="freq-pill ${freqPills[sec.freq]}">${sec.freqLabel}</span>
+        <span class="section-title">Tasks</span>
+        <span class="section-count">${checkedCount} / ${allItems.length}</span>
+        <svg class="section-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="4,6 8,10 12,6"/>
+        </svg>
+      </div>
+      <div class="section-body"></div>
+    `;
+
+    const body = div.querySelector('.section-body');
+    sec.rooms.forEach(room => {
+      const rl = document.createElement('div');
+      rl.className = 'room-label';
+      rl.textContent = room.name;
+      body.appendChild(rl);
+
+      room.items.forEach(([en, es]) => {
+        const key = `${sec.freq}__${room.name}__${en}`;
+        const item = document.createElement('div');
+        item.className = 'item' + (checked[key] ? ' checked' : '');
+        item.innerHTML = `
+          <div class="checkbox"><span class="checkmark">✓</span></div>
+          <div class="item-text">
+            <div class="item-en">${en}</div>
+            <div class="item-es">${es}</div>
+          </div>
+        `;
+        item.addEventListener('click', () => {
+          checked[key] = !checked[key];
+          item.classList.toggle('checked', checked[key]);
+          saveChecked(currentLoc);
+          updateProgress();
+          updateSectionCount(div, allItems);
+        });
+        body.appendChild(item);
+      });
+    });
+
+    div.querySelector('.section-header').addEventListener('click', (e) => {
+      if (e.target.closest('.item')) return;
+      div.classList.toggle('collapsed');
+    });
+
+    container.appendChild(div);
+  });
+
+  updateProgress();
+}
+
+function updateSectionCount(div, allItems) {
+  const checkedCount = allItems.filter(k => checked[k]).length;
+  div.querySelector('.section-count').textContent = `${checkedCount} / ${allItems.length}`;
+}
+
+function updateProgress() {
+  const items = document.querySelectorAll('.item');
+  const visible = [...items].filter(i => {
+    const section = i.closest('.section');
+    return !section.classList.contains('hidden');
+  });
+  const total = visible.length;
+  const done = visible.filter(i => i.classList.contains('checked')).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    currentLoc = t.dataset.loc;
+    render();
+  });
+});
+
+// Filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    currentFreq = btn.dataset.freq;
+    document.querySelectorAll('.section').forEach(s => {
+      if (currentFreq === 'all' || s.dataset.freq === currentFreq) {
+        s.classList.remove('hidden');
+      } else {
+        s.classList.add('hidden');
+      }
+    });
+    updateProgress();
+  });
+});
+
+// Reset
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Reset all checkmarks for this location?')) {
+    checked = {};
+    saveChecked(currentLoc);
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
